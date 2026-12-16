@@ -1,0 +1,13 @@
+/* Ajustes à versão estática (sem os scripts da plataforma original). */
+
+/* Acordeões: ícone "+" passa a "–" quando aberto */
+.accordion-item__click-target[aria-expanded="true"] .plus__vertical-line {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+/* Campos do formulário assinalados como inválidos */
+form.react-form-contents [aria-invalid="true"] {
+  outline: 2px solid #c0392b;
+  outline-offset: 2px;
+}
