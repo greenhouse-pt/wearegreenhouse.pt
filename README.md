@@ -1,6 +1,6 @@
 # Greenhouse — website
 
-Site estático da Greenhouse, servido por GitHub Pages em https://greenhouse-edu.pt.
+Site estático da Greenhouse, servido por GitHub Pages em https://wearegreenhouse.pt.
 
 - `index.html`, `<página>/index.html` — páginas geradas
 - `assets/` — CSS, imagens, `site.js` (menu móvel, acordeões, formulário) e `overrides.css`

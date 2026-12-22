@@ -14,7 +14,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "source"
 ASSETS = ROOT / "assets"
-DOMAIN = "https://greenhouse-edu.pt"
+DOMAIN = "https://wearegreenhouse.pt"
 
 # prefixo do nome do ficheiro guardado -> slug
 PAGES = {
