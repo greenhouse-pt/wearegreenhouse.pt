@@ -136,14 +136,19 @@ def main() -> int:
     for old in ASSETS.iterdir():  # recomeçar do zero, mantendo o que é nosso
         if old.name not in KEEP:
             old.unlink()
-    found = 0
-    for html_file in sorted(SRC.glob("*.html")):
+    # uma página por slug: se houver várias cópias guardadas, vale a mais recente
+    chosen = {}
+    for html_file in sorted(SRC.glob("*.html"), key=lambda f: f.stat().st_mtime):
         slug = next((s for p, s in PAGES.items() if html_file.name.startswith(p)), None)
         if slug is None:
             print(f"ignorado: {html_file.name}")
             continue
+        if slug in chosen:
+            print(f"  cópia antiga ignorada: {chosen[slug].name}")
+        chosen[slug] = html_file
+    for slug, html_file in sorted(chosen.items()):
         build_page(html_file, slug)
-        found += 1
+    found = len(chosen)
     for css in ASSETS.glob("*.css"):
         text = css.read_text(encoding="utf-8")
         clean = re.sub(r"@font-face\s*\{[^}]*(?:squarespace|sqspcdn)[^}]*\}", "", text)
