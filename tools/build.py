@@ -74,11 +74,14 @@ def build_page(html_file: Path, slug: str) -> None:
     )
     html = re.sub(r"<iframe\b.*?</iframe>", "", html, flags=re.S | re.I)
     html = re.sub(r"<!-- saved from url=.*?-->", "", html)
-    # ficheiros que o browser não guardou: ficam a apontar para /assets/ para bastar lá pô-los
+    # ficheiros que o browser não guardou: usa-se assets/ se lá estiverem, senão a imagem sai
     for p in prefixes:
         for missing in sorted(set(re.findall(re.escape(p) + r'([^"]+)', html))):
-            print(f"  EM FALTA: assets/{missing}  (página: {html_file.name})")
-            html = html.replace(p + missing, f"/assets/{missing}")
+            if (ASSETS / missing).exists():
+                html = html.replace(p + missing, f"/assets/{missing}")
+            else:
+                print(f"  imagem em falta, retirada: {missing}  (página: {html_file.name})")
+                html = re.sub(r"<img\b[^>]*" + re.escape(p + missing) + r"[^>]*>", "", html)
 
     # carrinho flutuante da loja: não existe na versão estática
     html = re.sub(r'<div id="floatingCart".*?</a>\s*</div>', "", html, flags=re.S)
